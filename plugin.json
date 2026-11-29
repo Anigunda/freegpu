@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "freegpu",
+  "displayName": "FreeGPU",
+  "version": "1.0.0",
+  "description": "Zero-tunnel Google Colab GPU (A100 80GB / L4 / T4) gateway and MCP toolset running CUDA llama-server for coding agents.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check my FreeGPU Google Colab auth status and available Compute Units",
+    "List curated FreeGPU models and start a Colab GPU runtime",
+    "Stop my active Colab GPU runtime to save Compute Units"
+  ],
+  "author": {
+    "name": "Anil Goud Gunda",
+    "url": "https://github.com/Anigunda"
+  },
+  "homepage": "https://github.com/Anigunda/freegpu",
+  "repository": "https://github.com/Anigunda/freegpu"
+}

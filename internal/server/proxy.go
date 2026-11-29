@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"strings"
 	"time"
@@ -13,7 +14,39 @@ import (
 	"github.com/anilgoudgunda/freegpu/internal/provider"
 )
 
+func isAllowedLocalHost(hostHeader string) bool {
+	h := strings.TrimSpace(hostHeader)
+	if host, _, err := net.SplitHostPort(h); err == nil {
+		h = host
+	} else {
+		h = strings.TrimSuffix(strings.TrimPrefix(h, "["), "]")
+	}
+	switch strings.ToLower(h) {
+	case "127.0.0.1", "localhost", "::1":
+		return true
+	default:
+		return false
+	}
+}
+
+func (s *Server) guardLocalProxyRequest(w http.ResponseWriter, r *http.Request) bool {
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	w.Header().Set("Cache-Control", "no-store")
+	if r.Host != "" && !isAllowedLocalHost(r.Host) {
+		http.Error(w, "forbidden host", http.StatusForbidden)
+		return false
+	}
+	if origin := r.Header.Get("Origin"); origin != "" && !s.isAllowedOrigin(origin) {
+		http.Error(w, "forbidden origin", http.StatusForbidden)
+		return false
+	}
+	return true
+}
+
 func (s *Server) handleOpenAIModels(w http.ResponseWriter, r *http.Request) {
+	if !s.guardLocalProxyRequest(w, r) {
+		return
+	}
 	w.Header().Set("Content-Type", "application/json")
 
 	activeID, _, _, _ := s.cfg.GetActiveModelSpec()
@@ -58,6 +91,9 @@ func (s *Server) handleOpenAIModels(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleOpenAIProxy(w http.ResponseWriter, r *http.Request) {
+	if !s.guardLocalProxyRequest(w, r) {
+		return
+	}
 	if r.Method == http.MethodOptions {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		return
@@ -68,15 +104,16 @@ func (s *Server) handleOpenAIProxy(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Strictly allowlist OpenAI inference paths so llama-server admin/metrics endpoints cannot be reached
+	// Strictly allowlist inference paths so llama-server admin/metrics endpoints cannot be reached
 	switch r.URL.Path {
-	case "/v1/chat/completions", "/v1/completions", "/v1/embeddings":
+	case "/v1/chat/completions", "/v1/completions", "/v1/embeddings",
+		"/v1/messages", "/v1/messages/count_tokens", "/v1/responses":
 		if r.Method != http.MethodPost {
 			http.Error(w, "POST required", http.StatusMethodNotAllowed)
 			return
 		}
 	default:
-		http.Error(w, "unsupported OpenAI endpoint", http.StatusNotFound)
+		http.Error(w, "unsupported inference endpoint", http.StatusNotFound)
 		return
 	}
 

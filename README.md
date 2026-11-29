@@ -1,6 +1,6 @@
-# ⚡ FreeGPU — Colab GPU Terminal for OpenCode
+# ⚡ FreeGPU — Zero-Tunnel Colab GPU Gateway & Universal MCP Server
 
-**Turn Google Colab GPUs (80 GB A100, 24 GB L4, 16 GB T4) into a native macOS desktop terminal and static local OpenAI endpoint (`http://127.0.0.1:11435/v1`) for [OpenCode](https://opencode.ai) — with zero tunnels and zero notebook uploads.**
+**Turn Google Colab GPUs (80 GB A100, 24 GB L4, 16 GB T4) into a zero-tunnel OpenAI & Anthropic gateway (`http://127.0.0.1:11435`), universal MCP plugin (Claude Code, OpenAI Codex CLI, OpenCode, Antigravity, Cursor), and native macOS desktop terminal — with zero tunnels and zero notebook uploads.**
 
 <p align="center">
   <video src="https://github.com/Anigunda/freegpu/raw/main/assets/freegpu-demo.mp4" controls width="100%"></video>
@@ -13,6 +13,14 @@
 - **Pre-compiled CUDA 12.8 `llama-server` + 128k Context:** Auto-tunes for 80 GB A100 (`--ctx-size 131072 --parallel 2 --kv-unified --flash-attn on`) and auto-fits 24 GB L4 / 16 GB T4 with quantized KV cache.
 - **Zero-Config OpenCode Integration:** Automatically configures `~/.config/opencode/opencode.jsonc`, `config.json`, and `auth.json` on launch.
 - **Native Go OAuth2 PKCE + Pure-Go ADC Refresh:** Supports 1-click Google Sign-In directly inside the app (no `gcloud` CLI required) with automatic fallback to existing `gcloud` credentials if present.
+
+---
+
+## 🏛 Architecture
+
+<p align="center">
+  <img src="assets/architecture.svg" alt="FreeGPU Zero-Tunnel Architecture" width="100%" />
+</p>
 
 ---
 
@@ -35,6 +43,83 @@ cd freegpu
 ./install.sh
 open FreeGPU.app
 ```
+
+---
+
+## 🔌 Universal MCP Server & Plugin (Claude Code, Codex CLI, OpenCode, Antigravity, Cursor — macOS / Linux / Windows)
+
+Prefer using FreeGPU directly inside your favorite coding agent without installing the macOS desktop app? `freegpu-mcp` runs as a **zero-Go-binary, cross-platform MCP server & local gateway** (`http://127.0.0.1:11435`) that speaks **OpenAI** (`/v1/chat/completions`, `/v1/responses`) and **Anthropic** (`/v1/messages`) natively — and automatically attaches if `FreeGPU.app` is already running.
+
+### Quick Install
+
+**1-Command Auto-Setup (Recommended — detects Claude Code, OpenCode, Antigravity, Codex, Cursor, Cline):**
+```bash
+npx -y github:Anigunda/freegpu init
+```
+
+<details>
+<summary>Manual per-agent snippets (if you prefer configuring manually)</summary>
+
+**Claude Code (Plugin + MCP):**
+```bash
+claude mcp add freegpu -- npx -y github:Anigunda/freegpu
+# Or load directly as a plugin with skills + MCP:
+claude --plugin-dir /path/to/freegpu
+```
+
+**Antigravity (`agy`):**
+```bash
+agy plugin install https://github.com/Anigunda/freegpu
+```
+
+**OpenAI Codex CLI (`~/.codex/config.toml`):**
+```toml
+[mcp_servers.freegpu]
+command = "npx"
+args = ["-y", "github:Anigunda/freegpu"]
+
+[model_providers.freegpu]
+name = "FreeGPU"
+base_url = "http://127.0.0.1:11435/v1"
+wire_api = "responses"
+```
+
+**Cursor / Windsurf / Claude Desktop / OpenCode (`mcpServers`):**
+```json
+{
+  "mcpServers": {
+    "freegpu": {
+      "command": "npx",
+      "args": ["-y", "github:Anigunda/freegpu"]
+    }
+  }
+}
+```
+
+</details>
+
+**Cross-Platform Standalone Gateway (Linux / Windows / macOS):**
+```bash
+npx -y github:Anigunda/freegpu serve
+# Then point Claude Code, Codex, OpenCode, or Cursor at http://127.0.0.1:11435
+```
+
+### Exposed MCP Tools & Resources
+
+| Tool | Purpose |
+| :--- | :--- |
+| `freegpu_auth_status` | Check Google OAuth / Keychain / `gcloud` ADC status and Colab GPU eligibility |
+| `freegpu_login` | Launch interactive Google OAuth2 PKCE login (or `gcloud` fallback) |
+| `freegpu_models` | List all 10 curated 128k/32k coding models or switch the active preset |
+| `freegpu_start` | Allocate a Colab GPU (`A100` / `L4` / `T4`) and boot `llama-server` |
+| `freegpu_status` | Read live GPU VRAM, utilization %, temperature, `tok/s`, and server readiness |
+| `freegpu_ccu` | Check real Google Colab Compute Units balance and hourly burn rate |
+| `freegpu_stop` | Terminate active Colab runtime(s) to stop Compute Unit burn |
+| `freegpu_infer` | Run a direct prompt/chat completion on the active Colab GPU |
+| `freegpu_setup_agent` | Preview config snippets by default (`apply: true` writes with `.bak` backups) for `claude`, `codex`, `opencode`, `cursor`, or `cline` |
+
+- **MCP Resources:** `freegpu://status` (live gateway/GPU state) and `freegpu://models` (preset catalog).
+- **Local Gateway Endpoints (`127.0.0.1:11435`):** `GET /health`, `GET /v1/models`, and `POST` on `/v1/chat/completions`, `/v1/completions`, `/v1/embeddings`, `/v1/messages`, `/v1/messages/count_tokens`, and `/v1/responses`.
 
 ---
 

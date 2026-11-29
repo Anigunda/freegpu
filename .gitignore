@@ -1,7 +1,9 @@
-freegpu
+/freegpu
 FreeGPU.app/
 dist/
 videos/
 *.ipynb
 *.bak
 .DS_Store
+node_modules/
+mcp/src/core/agent-py.generated.ts

@@ -1,4 +1,4 @@
-.PHONY: build app dmg install run test clean
+.PHONY: build app dmg install run test clean mcp
 
 BINARY := freegpu
 APP_BUNDLE := FreeGPU.app
@@ -56,9 +56,14 @@ install: app
 run: app
 	./$(BINARY)
 
+mcp:
+	npm run build:mcp
+
 test:
 	go vet ./...
+	go test ./...
 	python3 -m py_compile internal/worker/agent.py
+	@if [ -d node_modules ]; then npm test; fi
 
 clean:
 	rm -rf $(BINARY) $(APP_BUNDLE) dist

@@ -1,0 +1,357 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 840" width="1440" height="840" role="img" aria-label="FreeGPU Architecture Diagram">
+  <defs>
+    <!-- Subtle Blueprint Dot Grid -->
+    <pattern id="bg-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#161E2E"/>
+    </pattern>
+
+    <!-- Subtle Ambient Glows -->
+    <radialGradient id="glow-sky" cx="20%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0B0F17" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="85%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#3ECF8E" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0B0F17" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Arrowhead Markers -->
+    <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3ECF8E"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94A3B8"/>
+    </marker>
+
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+      .mono { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; }
+      .col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; fill: #94A3B8; }
+      .card-title { font-size: 13px; font-weight: 700; fill: #F8FAFC; }
+      .card-sub { font-size: 11px; fill: #94A3B8; }
+      .code-sky { font-size: 10.5px; fill: #38BDF8; }
+      .code-amber { font-size: 10.5px; fill: #F59E0B; }
+      .code-emerald { font-size: 10.5px; fill: #3ECF8E; }
+      .code-muted { font-size: 10.5px; fill: #CBD5E1; }
+      .code-dim { font-size: 10px; fill: #94A3B8; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1440" height="840" fill="#0B0F17"/>
+  <rect width="1440" height="840" fill="url(#bg-dots)"/>
+  <rect width="1440" height="840" fill="url(#glow-sky)"/>
+  <rect width="1440" height="840" fill="url(#glow-emerald)"/>
+
+  <!-- ==================== HEADER (y=24..88) ==================== -->
+  <text x="36" y="52" class="sans" font-size="26" font-weight="700" fill="#F8FAFC" letter-spacing="-0.02em">FreeGPU Architecture</text>
+  <text x="36" y="75" class="sans" font-size="13" fill="#94A3B8">Zero-Tunnel Google Colab GPU Gateway &amp; Universal MCP Server (macOS · Linux · Windows)</text>
+
+  <!-- Top-Right Badge -->
+  <rect x="1044" y="34" width="360" height="34" rx="17" fill="#0E221B" stroke="#3ECF8E" stroke-opacity="0.5" stroke-width="1"/>
+  <circle cx="1064" cy="51" r="4" fill="#3ECF8E"/>
+  <text x="1232" y="55" text-anchor="middle" class="mono" font-size="11" font-weight="600" letter-spacing="0.05em" fill="#3ECF8E">SINGLE-HOST · ZERO NGROK · ZERO CLOUDFLARED</text>
+
+  <!-- Header Divider -->
+  <line x1="36" y1="94" x2="1404" y2="94" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- ==================== COLUMN FRAMES ==================== -->
+  <!-- Column 1 Frame (x=36..326, w=290) -->
+  <rect x="36" y="108" width="290" height="656" rx="14" fill="#0E1420" fill-opacity="0.6" stroke="#1E293B" stroke-width="1"/>
+  <text x="52" y="131" class="sans col-title">1. CODING AGENTS &amp; SURFACES</text>
+
+  <!-- Column 2 Frame (x=384..748, w=364) -->
+  <rect x="384" y="108" width="364" height="656" rx="14" fill="#0E1420" fill-opacity="0.6" stroke="#1E293B" stroke-width="1"/>
+  <text x="400" y="131" class="sans col-title">2. LOCAL HOST PLANE (127.0.0.1)</text>
+
+  <!-- Column 3 Frame (x=806..1074, w=268) -->
+  <rect x="806" y="108" width="268" height="656" rx="14" fill="#0E1420" fill-opacity="0.6" stroke="#1E293B" stroke-width="1"/>
+  <text x="822" y="131" class="sans col-title">3. ZERO-TUNNEL GOOGLE TRANSPORT</text>
+
+  <!-- Column 4 Frame (x=1132..1404, w=272) -->
+  <rect x="1132" y="108" width="272" height="656" rx="14" fill="#0E1420" fill-opacity="0.6" stroke="#1E293B" stroke-width="1"/>
+  <text x="1148" y="131" class="sans col-title">4. COLAB GPU VM (HEADLESS)</text>
+
+  <!-- ==================== COLUMN 1 CARDS (x=50, w=262) ==================== -->
+  <!-- Card 1: Claude Code -->
+  <rect x="50" y="148" width="262" height="86" rx="12" fill="#111827" stroke="#243044" stroke-width="1"/>
+  <rect x="50" y="160" width="3" height="62" rx="1.5" fill="#F59E0B"/>
+  <text x="66" y="173" class="sans card-title">Claude Code</text>
+  <text x="66" y="195" class="mono code-amber">POST /v1/messages</text>
+  <text x="66" y="216" class="mono code-sky">+ .claude-plugin MCP</text>
+
+  <!-- Card 2: OpenAI Codex CLI -->
+  <rect x="50" y="250" width="262" height="86" rx="12" fill="#111827" stroke="#243044" stroke-width="1"/>
+  <rect x="50" y="262" width="3" height="62" rx="1.5" fill="#F59E0B"/>
+  <text x="66" y="275" class="sans card-title">OpenAI Codex CLI</text>
+  <text x="66" y="297" class="mono code-amber">POST /v1/responses</text>
+  <text x="66" y="318" class="mono code-sky">+ config.toml (MCP / HTTP)</text>
+
+  <!-- Card 3: OpenCode -->
+  <rect x="50" y="352" width="262" height="86" rx="12" fill="#111827" stroke="#243044" stroke-width="1"/>
+  <rect x="50" y="364" width="3" height="62" rx="1.5" fill="#F59E0B"/>
+  <text x="66" y="377" class="sans card-title">OpenCode</text>
+  <text x="66" y="399" class="mono code-amber">POST /v1/chat/completions</text>
+  <text x="66" y="420" class="mono code-sky">+ MCP stdio</text>
+
+  <!-- Card 4: Antigravity (agy) -->
+  <rect x="50" y="454" width="262" height="86" rx="12" fill="#111827" stroke="#243044" stroke-width="1"/>
+  <rect x="50" y="466" width="3" height="62" rx="1.5" fill="#38BDF8"/>
+  <text x="66" y="479" class="sans card-title">Antigravity (agy)</text>
+  <text x="66" y="501" class="mono code-sky">plugin.json + freegpu_infer</text>
+  <text x="66" y="522" class="sans card-sub">MCP stdio tool suite</text>
+
+  <!-- Card 5: Cursor / Windsurf / Cline -->
+  <rect x="50" y="556" width="262" height="86" rx="12" fill="#111827" stroke="#243044" stroke-width="1"/>
+  <rect x="50" y="568" width="3" height="62" rx="1.5" fill="#38BDF8"/>
+  <text x="66" y="581" class="sans card-title">Cursor / Windsurf / Cline</text>
+  <text x="66" y="603" class="mono code-amber">OpenAI :11435/v1</text>
+  <text x="66" y="624" class="mono code-sky">+ MCP stdio</text>
+
+  <!-- Card 6: FreeGPU.app (macOS) -->
+  <rect x="50" y="658" width="262" height="86" rx="12" fill="#111827" stroke="#243044" stroke-width="1"/>
+  <rect x="50" y="670" width="3" height="62" rx="1.5" fill="#94A3B8"/>
+  <text x="66" y="683" class="sans card-title">FreeGPU.app (macOS)</text>
+  <text x="66" y="705" class="mono code-muted">WKWebView + Cocoa PTY</text>
+  <text x="66" y="726" class="sans card-sub">Embedded UI &amp; Terminal</text>
+
+  <!-- ==================== COLUMN 2 CARDS (x=398..734, w=336) ==================== -->
+  <!-- Top Split Left: Universal MCP (x=398, w=162, h=116) -->
+  <rect x="398" y="148" width="162" height="116" rx="12" fill="#111827" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="412" y="172" class="sans card-title">Universal MCP</text>
+  <text x="412" y="190" class="mono code-sky">freegpu-mcp</text>
+  <text x="412" y="213" class="sans" font-size="10.5" fill="#CBD5E1">Node 20+ TS (cli.cjs)</text>
+  <text x="412" y="230" class="sans" font-size="10.5" fill="#CBD5E1">9 Tools + 2 Resources</text>
+  <text x="412" y="247" class="sans" font-size="10.5" fill="#94A3B8">Zero Go / Zero Python</text>
+
+  <!-- Top Split Right: Native Go App (x=572, w=162, h=116) -->
+  <rect x="572" y="148" width="162" height="116" rx="12" fill="#111827" stroke="#2D3B52" stroke-width="1"/>
+  <text x="586" y="172" class="sans card-title">Native Go App</text>
+  <text x="586" y="190" class="mono code-muted">freegpu</text>
+  <text x="586" y="213" class="sans" font-size="10.5" fill="#CBD5E1">macOS FreeGPU.app</text>
+  <text x="586" y="230" class="mono" font-size="10" fill="#CBD5E1">CLI: serve · up · down</text>
+  <text x="586" y="247" class="sans" font-size="10.5" fill="#94A3B8">Cross-platform binary</text>
+
+  <!-- Internal arrows from Top Split to Gateway -->
+  <line x1="479" y1="264" x2="479" y2="282" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sky)"/>
+  <line x1="653" y1="264" x2="653" y2="282" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+  <!-- Middle Box: Attach-or-Host Gateway (x=398, y=286, w=336, h=148) -->
+  <rect x="398" y="286" width="336" height="148" rx="12" fill="#111827" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1.2"/>
+  <text x="414" y="311" class="sans card-title">Attach-or-Host Gateway</text>
+  <rect x="604" y="295" width="116" height="22" rx="6" fill="#231B0E" stroke="#F59E0B" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="662" y="310" text-anchor="middle" class="mono code-amber" font-weight="600">127.0.0.1:11435</text>
+
+  <line x1="414" y1="325" x2="718" y2="325" stroke="#1F2937" stroke-width="1"/>
+  <text x="414" y="346" class="mono code-muted">GET  /health  ·  GET /v1/models</text>
+  <text x="414" y="368" class="mono code-amber">POST /v1/chat/completions  ·  /v1/completions</text>
+  <text x="414" y="390" class="mono code-amber">POST /v1/embeddings  ·  /v1/responses</text>
+  <text x="414" y="412" class="mono code-amber">POST /v1/messages  ·  /v1/messages/count_tokens</text>
+
+  <!-- Security Boundary Box (x=398, y=454, w=336, h=174) -->
+  <rect x="398" y="454" width="336" height="174" rx="12" fill="#131126" stroke="#A78BFA" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <!-- Shield Icon -->
+  <path d="M420 470 L427 473 L427 480 C427 484.5 424 488 420 489.5 C416 488 413 484.5 413 480 L413 473 Z" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
+  <text x="435" y="484" class="sans" font-size="13" font-weight="700" fill="#C4B5FD">Security Controls</text>
+
+  <circle cx="417" cy="511" r="2.5" fill="#A78BFA"/>
+  <text x="427" y="515" class="sans" font-size="11" fill="#E2E8F0">Loopback 127.0.0.1 + Host/Origin Guard (Anti-CSRF)</text>
+
+  <circle cx="417" cy="541" r="2.5" fill="#A78BFA"/>
+  <text x="427" y="545" class="sans" font-size="11" fill="#E2E8F0">Google OAuth2 PKCE + Keychain / gcloud ADC</text>
+
+  <circle cx="417" cy="571" r="2.5" fill="#A78BFA"/>
+  <text x="427" y="575" class="sans" font-size="11" fill="#E2E8F0">Trusted Colab URL Allowlist &amp; Runtime-ID Check</text>
+
+  <circle cx="417" cy="601" r="2.5" fill="#A78BFA"/>
+  <text x="427" y="605" class="sans" font-size="11" fill="#E2E8F0"><tspan class="mono" font-size="10.5" fill="#C4B5FD">proxy_token</tspan> memory-only (never written to disk)</text>
+
+  <!-- Internal subtle link between Gateway & Security / Shared State -->
+  <line x1="566" y1="434" x2="566" y2="454" stroke="#A78BFA" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="566" y1="628" x2="566" y2="648" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+  <!-- Bottom Box: Shared State (x=398, y=648, w=336, h=96) -->
+  <rect x="398" y="648" width="336" height="96" rx="12" fill="#111827" stroke="#243044" stroke-width="1"/>
+  <text x="414" y="674" class="sans card-title">Shared State</text>
+  <rect x="510" y="658" width="96" height="22" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="558" y="673" text-anchor="middle" class="mono code-sky">~/.freegpu/</text>
+  <text x="414" y="702" class="mono code-muted">config.json (0600)  ·  oauth_token</text>
+  <text x="414" y="724" class="sans card-sub">10 Model Presets  ·  Shared by Go CLI &amp; MCP</text>
+
+  <!-- ==================== COLUMN 3 CARDS (x=820..1060, w=240) ==================== -->
+  <!-- Emerald Banner Pill -->
+  <rect x="820" y="148" width="240" height="30" rx="15" fill="#0D281F" stroke="#3ECF8E" stroke-opacity="0.65" stroke-width="1"/>
+  <text x="940" y="167" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.04em" fill="#3ECF8E">DIRECT HTTPS / WSS · NO TUNNELS</text>
+
+  <!-- Box A: Control & Quota REST API (y=196, h=122) -->
+  <rect x="820" y="196" width="240" height="122" rx="12" fill="#111827" stroke="#3ECF8E" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="835" y="220" class="sans card-title">Control &amp; Quota REST API</text>
+  <text x="835" y="244" class="mono code-emerald">colaboratory.googleapis.com</text>
+  <text x="835" y="261" class="mono code-emerald">/v1beta</text>
+  <text x="835" y="286" class="mono code-muted">runtimes · runtimespecs</text>
+  <text x="835" y="303" class="mono code-dim">ccu-info (quota &amp; tier)</text>
+
+  <!-- Box B: 1-Shot Jupyter Bootstrap (y=338, h=122) -->
+  <rect x="820" y="338" width="240" height="122" rx="12" fill="#111827" stroke="#3ECF8E" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="835" y="362" class="sans card-title">1-Shot Jupyter Bootstrap</text>
+  <text x="835" y="386" class="mono code-emerald">PUT /api/contents/</text>
+  <text x="835" y="403" class="mono code-muted">freegpu_boot.py</text>
+  <text x="835" y="427" class="mono code-emerald">wss://.../terminals/</text>
+  <text x="835" y="444" class="mono code-dim">websocket (1-shot launch)</text>
+
+  <!-- Box C: File-Bridge Inference Stream (y=480, h=122) -->
+  <rect x="820" y="480" width="240" height="122" rx="12" fill="#111827" stroke="#3ECF8E" stroke-opacity="0.65" stroke-width="1.2"/>
+  <text x="835" y="504" class="sans card-title">File-Bridge Inference Stream</text>
+  <text x="835" y="528" class="mono code-emerald">PUT tmp/freegpu_req_&lt;id&gt;.json</text>
+  <text x="835" y="549" class="sans card-sub">↕ adaptive GET (SSE stream)</text>
+  <text x="835" y="570" class="mono code-emerald">tmp/freegpu_resp_&lt;id&gt;.txt</text>
+  <text x="835" y="588" class="mono code-dim">+ DELETE cleanup</text>
+
+  <!-- Box D: Keepalive & Telemetry Poll (y=622, h=122) -->
+  <rect x="820" y="622" width="240" height="122" rx="12" fill="#111827" stroke="#3ECF8E" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="835" y="646" class="sans card-title">Keepalive &amp; Telemetry Poll</text>
+  <text x="835" y="670" class="mono code-emerald">GET tmp/freegpu_telemetry.json</text>
+  <text x="835" y="688" class="sans card-sub">Polled every 2–4s</text>
+  <text x="835" y="712" class="mono code-emerald">GET /api/kernels</text>
+  <text x="835" y="729" class="sans card-sub">Idle timeout reset</text>
+
+  <!-- ==================== COLUMN 4 CARDS (x=1146..1390, w=244) ==================== -->
+  <!-- Hardware Badge -->
+  <rect x="1146" y="148" width="244" height="30" rx="15" fill="#0D281F" stroke="#3ECF8E" stroke-opacity="0.65" stroke-width="1"/>
+  <text x="1268" y="167" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#3ECF8E">A100 80GB · L4 24GB · T4 16GB</text>
+
+  <!-- Box 1: agent.py Worker (y=196, h=156) -->
+  <rect x="1146" y="196" width="244" height="156" rx="12" fill="#111827" stroke="#3ECF8E" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="1162" y="221" class="sans card-title"><tspan class="mono" fill="#3ECF8E">agent.py</tspan> Worker</text>
+  <text x="1162" y="247" class="sans" font-size="11" fill="#CBD5E1">Zero-pip Python 3 stdlib</text>
+  <text x="1162" y="269" class="sans" font-size="11" fill="#CBD5E1">2-thread request queue</text>
+  <text x="1162" y="287" class="mono code-emerald">(40ms file-bridge poll)</text>
+  <text x="1162" y="313" class="sans" font-size="11" fill="#CBD5E1">2s nvidia-smi telemetry</text>
+  <text x="1162" y="331" class="mono code-dim">→ tmp/freegpu_telemetry.json</text>
+
+  <!-- Internal Arrow: agent.py <-> llama-server -->
+  <line x1="1268" y1="356" x2="1268" y2="382" stroke="#3ECF8E" stroke-width="1.6" marker-start="url(#arrow-emerald)" marker-end="url(#arrow-emerald)"/>
+  <text x="1278" y="373" class="mono code-emerald">127.0.0.1:8081</text>
+
+  <!-- Box 2: Unsloth CUDA 12 llama-server (y=386, h=164) -->
+  <rect x="1146" y="386" width="244" height="164" rx="12" fill="#111827" stroke="#3ECF8E" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="1162" y="411" class="sans card-title">Unsloth CUDA 12 <tspan class="mono" font-size="12" fill="#3ECF8E">llama-server</tspan></text>
+  <rect x="1162" y="423" width="118" height="22" rx="6" fill="#0D281F" stroke="#3ECF8E" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1221" y="438" text-anchor="middle" class="mono code-emerald">127.0.0.1:8081</text>
+  <text x="1162" y="467" class="sans" font-size="11" fill="#CBD5E1">128k ctx · Flash-Attn</text>
+  <text x="1162" y="489" class="sans" font-size="11" fill="#CBD5E1">OpenAI &amp; Anthropic native</text>
+  <text x="1162" y="513" class="mono code-muted">SSE token streaming</text>
+  <text x="1162" y="533" class="mono code-dim">/v1/* · /v1/messages · /health</text>
+
+  <!-- Internal Arrow: HF GGUF Loader -> llama-server -->
+  <line x1="1268" y1="584" x2="1268" y2="554" stroke="#3ECF8E" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+  <text x="1278" y="571" class="mono code-dim">GGUF weights</text>
+
+  <!-- Box 3: Hugging Face GGUF Loader (y=584, h=160) -->
+  <rect x="1146" y="584" width="244" height="160" rx="12" fill="#111827" stroke="#3ECF8E" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1162" y="609" class="sans card-title">Hugging Face GGUF Loader</text>
+  <text x="1162" y="637" class="sans" font-size="11" fill="#CBD5E1">8-thread HTTP <tspan class="mono code-emerald">Range</tspan></text>
+  <text x="1162" y="655" class="sans" font-size="11" fill="#CBD5E1">parallel downloader</text>
+  <text x="1162" y="683" class="sans" font-size="11" font-weight="600" fill="#3ECF8E">10 curated coding models</text>
+  <text x="1162" y="707" class="mono code-dim">Qwen3.6 · Inkling · GLM · Devstral</text>
+
+  <!-- ==================== CONNECTOR ARROWS ==================== -->
+
+  <!-- Gutter 1 -> 2: MCP stdio Bus (Sky Blue, trunk at x=344) -->
+  <g fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 312 183 L 344 183"/>
+    <path d="M 312 285 L 344 285"/>
+    <path d="M 312 387 L 344 387"/>
+    <path d="M 312 497 L 344 497"/>
+    <path d="M 312 591 L 344 591"/>
+    <!-- Vertical trunk from Card 5 up to Universal MCP -->
+    <path d="M 344 591 L 344 183"/>
+    <path d="M 344 183 L 394 183" marker-end="url(#arrow-sky)"/>
+  </g>
+  <!-- Junction dots on Sky Blue trunk -->
+  <circle cx="344" cy="285" r="2.5" fill="#38BDF8"/>
+  <circle cx="344" cy="387" r="2.5" fill="#38BDF8"/>
+  <circle cx="344" cy="497" r="2.5" fill="#38BDF8"/>
+
+  <!-- Gutter 1 -> 2: Local HTTP Gateway Bus (Amber, trunk at x=366) -->
+  <!-- Halo segments where Amber horizontal taps cross Sky Blue trunk at x=344 -->
+  <g fill="none" stroke="#0B0F17" stroke-width="5">
+    <line x1="339" y1="201" x2="349" y2="201"/>
+    <line x1="339" y1="303" x2="349" y2="303"/>
+    <line x1="339" y1="405" x2="349" y2="405"/>
+  </g>
+  <g fill="none" stroke="#F59E0B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 312 201 L 366 201"/>
+    <path d="M 312 303 L 366 303"/>
+    <path d="M 312 405 L 366 405"/>
+    <path d="M 312 609 L 366 609"/>
+    <path d="M 312 701 L 366 701"/>
+    <!-- Vertical trunk feeding Gateway -->
+    <path d="M 366 201 L 366 701"/>
+    <path d="M 366 356 L 394 356" marker-end="url(#arrow-amber)"/>
+  </g>
+  <!-- Junction dots on Amber trunk -->
+  <circle cx="366" cy="303" r="2.5" fill="#F59E0B"/>
+  <circle cx="366" cy="405" r="2.5" fill="#F59E0B"/>
+  <circle cx="366" cy="356" r="2.5" fill="#F59E0B"/>
+  <circle cx="366" cy="609" r="2.5" fill="#F59E0B"/>
+
+  <!-- Gutter 2 -> 3: Direct Google HTTPS / WSS Transport (Emerald, trunk at x=777) -->
+  <g fill="none" stroke="#3ECF8E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Sources from Col 2: Native Go App & Gateway -->
+    <path d="M 734 206 L 777 206"/>
+    <path d="M 734 360 L 777 360"/>
+    <!-- Vertical manifold -->
+    <path d="M 777 206 L 777 683"/>
+    <!-- Targets in Col 3: Box A, B, C (bidirectional), D -->
+    <path d="M 777 257 L 816 257" marker-end="url(#arrow-emerald)"/>
+    <path d="M 777 399 L 816 399" marker-end="url(#arrow-emerald)"/>
+    <path d="M 777 541 L 788 541"/>
+    <path d="M 786 541 L 816 541" marker-start="url(#arrow-emerald)" marker-end="url(#arrow-emerald)"/>
+    <path d="M 777 683 L 788 683"/>
+    <path d="M 786 683 L 816 683" marker-start="url(#arrow-emerald)" marker-end="url(#arrow-emerald)"/>
+  </g>
+  <circle cx="777" cy="206" r="2.5" fill="#3ECF8E"/>
+  <circle cx="777" cy="257" r="2.5" fill="#3ECF8E"/>
+  <circle cx="777" cy="360" r="2.5" fill="#3ECF8E"/>
+  <circle cx="777" cy="399" r="2.5" fill="#3ECF8E"/>
+  <circle cx="777" cy="541" r="2.5" fill="#3ECF8E"/>
+  <circle cx="777" cy="683" r="2.5" fill="#3ECF8E"/>
+
+  <!-- Gutter 3 -> 4: Transport to Colab GPU VM (Emerald, staggered rails) -->
+  <g fill="none" stroke="#3ECF8E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Box A -> agent.py (Control/Provisioning) -->
+    <path d="M 1060 250 L 1142 250" marker-end="url(#arrow-emerald)"/>
+    <!-- Box B -> agent.py (1-Shot Bootstrap) -->
+    <path d="M 1060 399 L 1094 399 L 1094 274 L 1142 274" marker-end="url(#arrow-emerald)"/>
+    <!-- Box C <-> agent.py (File-Bridge Inference Stream) -->
+    <path d="M 1064 541 L 1106 541 L 1106 298 L 1142 298" marker-start="url(#arrow-emerald)" marker-end="url(#arrow-emerald)"/>
+    <!-- agent.py -> Box D (Telemetry Poll & Keepalive) -->
+    <path d="M 1146 322 L 1118 322 L 1118 683 L 1064 683" marker-end="url(#arrow-emerald)"/>
+  </g>
+
+  <!-- ==================== BOTTOM LEGEND BAR (y=782..822) ==================== -->
+  <rect x="36" y="782" width="1368" height="40" rx="10" fill="#0E1420" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Legend Item 1: MCP stdio -->
+  <rect x="64" y="796" width="12" height="12" rx="3" fill="#38BDF8"/>
+  <text x="84" y="806" class="sans" font-size="12" font-weight="500" fill="#CBD5E1">MCP stdio (JSON-RPC)</text>
+
+  <!-- Legend Item 2: Local HTTP -->
+  <rect x="272" y="796" width="12" height="12" rx="3" fill="#F59E0B"/>
+  <text x="292" y="806" class="sans" font-size="12" font-weight="500" fill="#CBD5E1">Local HTTP (/v1/* &amp; /health)</text>
+
+  <!-- Legend Item 3: Direct Google HTTPS / WSS -->
+  <rect x="524" y="796" width="12" height="12" rx="3" fill="#3ECF8E"/>
+  <text x="544" y="806" class="sans" font-size="12" font-weight="500" fill="#CBD5E1">Direct Google HTTPS / WSS &amp; Colab GPU</text>
+
+  <!-- Legend Item 4: Security Boundary -->
+  <rect x="854" y="796" width="12" height="12" rx="3" fill="#131126" stroke="#A78BFA" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="874" y="806" class="sans" font-size="12" font-weight="500" fill="#CBD5E1">Security Boundary (Loopback · Host/Origin Guard · OAuth2 PKCE · Memory-Only Proxy Token)</text>
+</svg>

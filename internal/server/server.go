@@ -129,6 +129,9 @@ func (s *Server) requireControlAuth(requireOrigin bool, next http.HandlerFunc) h
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 
+	// Unauthenticated read-only health check for local readiness probing
+	mux.HandleFunc("/health", s.handleHealth)
+
 	// OpenAI-compatible API for OpenCode (local non-browser client; no wildcard CORS)
 	mux.HandleFunc("/v1/", s.handleOpenAIProxy)
 	mux.HandleFunc("/v1/models", s.handleOpenAIModels)
@@ -195,6 +198,35 @@ func (s *Server) handleDashboardUI(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("X-Frame-Options", "DENY")
 	_, _ = w.Write(dashboardHTML)
+}
+
+func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet && r.Method != http.MethodHead {
+		http.Error(w, "GET required", http.StatusMethodNotAllowed)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+
+	activeID, _, _, _ := s.cfg.GetActiveModelSpec()
+
+	s.cfg.RLock()
+	port := s.cfg.Port
+	status := "standby"
+	llamaHealthy := false
+	if s.cfg.ActiveWorker != nil && time.Since(s.cfg.ActiveWorker.LastSeen) < 60*time.Second {
+		status = s.cfg.ActiveWorker.Status
+		llamaHealthy = s.cfg.ActiveWorker.LlamaHealthy
+	}
+	s.cfg.RUnlock()
+
+	_ = json.NewEncoder(w).Encode(map[string]any{
+		"ok":            true,
+		"app":           "freegpu",
+		"port":          port,
+		"status":        status,
+		"active_model":  activeID,
+		"llama_healthy": llamaHealthy,
+	})
 }
 
 func (s *Server) handleGetState(w http.ResponseWriter, r *http.Request) {

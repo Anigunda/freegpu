@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -421,7 +422,35 @@ func SpinUpColabRuntimeHeadless(accelerator string, bootScript string) (*ColabRu
 	return targetRuntime, nil
 }
 
+func isValidRuntimeName(name string) bool {
+	name = strings.TrimPrefix(name, "runtimes/")
+	if len(name) == 0 || len(name) > 128 {
+		return false
+	}
+	for _, r := range name {
+		if !((r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') || r == '_' || r == '-') {
+			return false
+		}
+	}
+	return true
+}
+
+func isTrustedColabURL(raw string) bool {
+	u, err := url.Parse(raw)
+	if err != nil || u.Scheme != "https" {
+		return false
+	}
+	host := strings.ToLower(u.Hostname())
+	return host == "colab.dev" ||
+		strings.HasSuffix(host, ".colab.dev") ||
+		strings.HasSuffix(host, ".googleusercontent.com") ||
+		strings.HasSuffix(host, ".colab.research.google.com")
+}
+
 func DeleteColabRuntimes(runtimeName string) (int, error) {
+	if runtimeName != "" && !isValidRuntimeName(runtimeName) {
+		return 0, fmt.Errorf("invalid Colab runtime name")
+	}
 	token, project, err := GetGcloudTokenAndProject()
 	if err != nil {
 		return 0, err
@@ -458,6 +487,9 @@ func DeleteColabRuntimes(runtimeName string) (int, error) {
 }
 
 func executeScriptOnColabJupyter(jupyterURL, proxyToken, oauthToken, bootScript string) error {
+	if !isTrustedColabURL(jupyterURL) {
+		return fmt.Errorf("untrusted Colab runtime URL")
+	}
 	baseURL := strings.TrimRight(jupyterURL, "/")
 	client := &http.Client{Timeout: 20 * time.Second}
 
@@ -618,6 +650,9 @@ func FetchDirectColabTelemetry(runtimeName, jupyterURL, proxyToken string) (conf
 	if jupyterURL == "" {
 		return t, fmt.Errorf("no active Colab runtime")
 	}
+	if !isTrustedColabURL(jupyterURL) {
+		return t, fmt.Errorf("untrusted Colab runtime URL")
+	}
 
 	baseURL := strings.TrimRight(jupyterURL, "/")
 	req, err := http.NewRequest("GET", baseURL+"/api/contents/tmp/freegpu_telemetry.json", nil)
@@ -680,6 +715,9 @@ func FetchDirectColabTelemetry(runtimeName, jupyterURL, proxyToken string) (conf
 // StreamOpenAIOverColabKernel forwards an OpenAI /v1/* request directly to `127.0.0.1:8081` inside the Colab VM
 // using the `/api/contents` REST bridge (zero WebSockets, zero kernels, zero tunnels!) and streams chunks back.
 func StreamOpenAIOverColabKernel(ctx context.Context, jupyterURL, proxyToken, method, path string, reqBody []byte, onChunk func(chunk []byte)) (int, error) {
+	if !isTrustedColabURL(jupyterURL) {
+		return 400, fmt.Errorf("untrusted Colab runtime URL")
+	}
 	oauthToken, _, err := GetGcloudTokenAndProject()
 	if err != nil {
 		return 502, err

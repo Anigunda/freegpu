@@ -1,0 +1,58 @@
+{
+  "name": "freegpu-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anigunda/freegpu.git"
+  },
+  "homepage": "https://github.com/Anigunda/freegpu",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "freegpu-mcp": "./mcp/dist/cli.cjs"
+  },
+  "files": [
+    "mcp/dist",
+    "internal/worker/agent.py",
+    "skills",
+    "plugin.json",
+    "mcp_config.json",
+    ".claude-plugin",
+    "assets/logo.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "sync:agent": "node mcp/scripts/sync-agent.mjs",
+    "typecheck": "tsc -p mcp/tsconfig.json --noEmit",
+    "build:mcp": "npm run sync:agent && node mcp/scripts/build.mjs",
+    "test": "npm run typecheck && node --test mcp/test/*.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "google-colab",
+    "gpu",
+    "a100",
+    "llama-cpp",
+    "claude-code",
+    "codex",
+    "opencode",
+    "antigravity",
+    "cursor",
+    "local-llm"
+  ],
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  }
+}
