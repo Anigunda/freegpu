@@ -17,7 +17,7 @@ import (
 	"github.com/anilgoudgunda/freegpu/internal/worker"
 )
 
-const version = "1.0.0"
+const version = "1.1.0"
 
 func init() {
 	// Required by macOS AppKit / Cocoa NSApplication main loop

@@ -2,7 +2,7 @@
 
 BINARY := freegpu
 APP_BUNDLE := FreeGPU.app
-VERSION := 1.0.0
+VERSION := 1.1.0
 ARCH := $(shell uname -m)
 DMG_NAME := dist/FreeGPU-v$(VERSION)-$(ARCH).dmg
 

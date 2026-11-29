@@ -1,6 +1,6 @@
 {
   "name": "freegpu",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turn Google Colab GPUs (A100 80GB / L4 / T4) into a zero-tunnel OpenAI & Anthropic gateway and MCP toolset for any coding agent.",
   "author": {
     "name": "Anil Goud Gunda",

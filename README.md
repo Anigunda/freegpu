@@ -27,7 +27,7 @@
 ## 🚀 Install
 
 ### Option 1: macOS `.dmg` (Recommended)
-1. Download `FreeGPU-v1.0.0-arm64.dmg` from Releases.
+1. Download `FreeGPU-v1.1.0-arm64.dmg` from Releases.
 2. Drag **FreeGPU.app** into **Applications** and open it.
 3. Click **SIGN IN** (if prompted), pick your GPU & model, and click **▶ START GPU**.
 
@@ -152,7 +152,7 @@ npx -y github:Anigunda/freegpu serve
 ```bash
 make test         # Run go vet + Python syntax check
 make app          # Build FreeGPU.app bundle
-make dmg          # Build distributable dist/FreeGPU-v1.0.0-<arch>.dmg
+make dmg          # Build distributable dist/FreeGPU-v1.1.0-<arch>.dmg
 ```
 
 ```text

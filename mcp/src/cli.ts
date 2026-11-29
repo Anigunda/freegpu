@@ -8,7 +8,7 @@ import { COLAB_SCOPES, getAuthStatus, startInteractivePKCELogin } from "./core/a
 import { getSharedGateway } from "./core/gateway.js";
 import { runMcpServer } from "./mcp/server.js";
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 
 function printHelp(): void {
   const text = `freegpu-mcp v${VERSION} — Universal MCP server & Colab GPU gateway (macOS / Linux / Windows)

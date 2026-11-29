@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "freegpu",
   "displayName": "FreeGPU",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-tunnel Google Colab GPU (A100 80GB / L4 / T4) gateway and MCP toolset running CUDA llama-server for coding agents.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
