@@ -1,6 +1,6 @@
 /freegpu
 FreeGPU.app/
-dist/
+/dist/
 videos/
 *.ipynb
 *.bak
